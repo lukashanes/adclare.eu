@@ -1,20 +1,29 @@
 version: 2
 
+# Monthly and grouped, so Dependabot opens one PR a month per ecosystem
+# instead of one PR per package every week (Lukáš, 30 Nov 2026).
+# Security updates are not affected by this schedule.
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
       day: monday
       time: "07:00"
       timezone: Europe/Prague
+    groups:
+      npm-dependencies:
+        patterns: ["*"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
       day: monday
       time: "07:30"
       timezone: Europe/Prague
+    groups:
+      github-actions:
+        patterns: ["*"]
     open-pull-requests-limit: 5
